@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}All users | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Administration</p>
+        <h2>All users</h2>
+    </div>
+</div>
+
+{% for user in users %}
+<div class="card">
+    <h3>{{ user[1] }}</h3>
+    <p class="muted">{{ user[2] }} - {{ user[5] }}</p>
+</div>
+{% endfor %}
+{% endblock %}

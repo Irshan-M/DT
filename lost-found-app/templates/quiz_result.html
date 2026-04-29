@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Verification result | Refound{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px; margin:auto;">
+    <p class="eyebrow">Verification result</p>
+    <h2>{{ result }}</h2>
+    <p class="muted">Score: {{ score }}%</p>
+
+    {% if score >= 75 %}
+    <p class="match high" style="margin-top:16px;">Ownership verified</p>
+    {% elif score >= 50 %}
+    <p class="match medium" style="margin-top:16px;">Needs manual review</p>
+    {% else %}
+    <p class="match low" style="margin-top:16px;">Not verified</p>
+    <div class="item-actions">
+        <a href="/inbox" class="button-link">Contact finder</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

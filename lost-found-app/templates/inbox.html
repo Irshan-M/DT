@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Inbox | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Messages</p>
+        <h2>Inbox</h2>
+        <p class="page-subtitle">Continue conversations about item recovery and handoff.</p>
+    </div>
+</div>
+
+<div class="inbox-container">
+    {% if messages %}
+    {% for chat in messages %}
+    <a href="/chat/{{ chat.item_id }}/{{ chat.sender_id }}" class="chat-card">
+        <div class="chat-info">
+            <div class="chat-name">{{ chat.sender_name }}</div>
+            <div class="chat-message">{{ chat.message }}</div>
+        </div>
+        <div class="chat-time">{{ chat.created_at }}</div>
+    </a>
+    {% endfor %}
+    {% else %}
+    <div class="card">
+        <h3>No conversations yet</h3>
+        <p class="muted">When you contact an owner or finder, the thread will appear here.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

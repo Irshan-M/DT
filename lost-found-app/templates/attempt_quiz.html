@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Verify ownership | Refound{% endblock %}
+
+{% block content %}
+<div class="quiz-wrapper">
+    <div class="quiz-card">
+        <p class="eyebrow">Claim check</p>
+        <h2>Verify ownership</h2>
+        <p class="quiz-subtitle">Answer carefully. This helps confirm rightful ownership before return.</p>
+
+        <form method="POST">
+            {% for q in questions %}
+            <div class="question-block">
+                <label>{{ loop.index }}. {{ q }}</label>
+                <input type="text" name="q{{ loop.index0 }}" required>
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">Submit answers</button>
+        </form>
+    </div>
+
+    <aside class="quiz-side card">
+        <h3>Review tip</h3>
+        <p>Strong answers usually include specific details that are not visible in the public item report.</p>
+    </aside>
+</div>
+{% endblock %}

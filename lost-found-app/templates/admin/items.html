@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}All items | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Administration</p>
+        <h2>All items</h2>
+    </div>
+</div>
+
+{% for item in items %}
+<div class="card">
+    <h3>{{ item[2] }}</h3>
+    <p class="muted">{{ item[3] }}</p>
+    <form method="POST" action="/admin/delete_item/{{ item[0] }}" class="item-actions">
+        <button class="btn-delete">Delete</button>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}

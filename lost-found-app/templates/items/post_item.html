@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block title %}Post Item | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">New Report</span>
+        <h2>Post Item</h2>
+        <p class="page-subtitle">Add the details needed for matching and ownership verification.</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if error %}
+        <div class="alert-box error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-row">
+                <div class="form-group" style="flex: 1 1 280px;">
+                    <label class="label" for="title">Item Title</label>
+                    <input class="input" type="text" name="title" id="title" placeholder="e.g., Black AirPods Pro" required>
+                </div>
+                <div class="form-group" style="flex: 0 1 180px;">
+                    <label class="label" for="status">Status</label>
+                    <select class="input" name="status" id="status" required>
+                        <option value="Lost">Lost</option>
+                        <option value="Found">Found</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label class="label" for="description">Description</label>
+                <textarea class="input" id="description" name="description" placeholder="Describe the item - color, brand, condition, or anything useful for identification..." required style="min-height: 120px; resize: vertical;"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label class="label" for="category">Category</label>
+                <select class="input" name="category" id="category" required>
+                    <option value="">Select a category...</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Wallet">Wallet / Purse</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Books">Books / Notes</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label class="label" for="additional_info">Private Verification Details (Optional)</label>
+                <textarea class="input" id="additional_info" name="additional_info" placeholder="Private details only visible to you, e.g., 'A block, 2nd floor, near room A201' or 'Has a small scratch on the back'" style="min-height: 80px; resize: vertical;"></textarea>
+                <p class="muted" style="font-size: 12px; margin-top: 6px;">This information helps verify ownership but won't be publicly visible.</p>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label class="label">Item Image (Optional)</label>
+                <div class="file-upload-area" id="fileUploadArea">
+                    <input type="file" name="image" id="imageInput" accept="image/*" style="display: none;">
+                    <div class="file-upload-content" onclick="document.getElementById('imageInput').click()">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span class="file-upload-text">Click to upload or drag and drop</span>
+                        <span class="file-upload-hint">PNG, JPG, GIF up to 16MB</span>
+                    </div>
+                    <div class="file-preview" id="filePreview" style="display: none;">
+                        <img id="previewImage" src="" alt="Preview">
+                        <button type="button" class="remove-file" onclick="removeFile()">×</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 28px;">
+                <label class="label">Select Location (Optional)</label>
+                <div class="map-container">
+                    <img src="{{ url_for('static', filename='assets/campus_map.png') }}" id="map" alt="Campus map" class="campus-map">
+                    <div id="marker" class="map-marker" style="display: none;">
+                        <svg viewBox="0 0 24 36" fill="currentColor">
+                            <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24c0-6.6-5.4-12-12-12z"/>
+                            <circle cx="12" cy="12" r="5" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="muted" style="font-size: 13px; margin-top: 12px;">
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    Click anywhere on the map to mark where the item was lost or found.
+                </p>
+            </div>
+
+            <input type="hidden" name="x" id="x">
+            <input type="hidden" name="y" id="y">
+
+            <div class="form-actions" style="margin-top: 32px;">
+                <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Submit Item
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Map marker functionality
+    const map = document.getElementById("map");
+    const marker = document.getElementById("marker");
+
+    if (map) {
+        map.addEventListener("click", function (event) {
+            const rect = map.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            document.getElementById("x").value = x;
+            document.getElementById("y").value = y;
+
+            marker.style.left = x + "px";
+            marker.style.top = y + "px";
+            marker.style.display = "block";
+            
+            // Animate marker drop
+            marker.style.transform = "translate(-50%, -120%) scale(1.2)";
+            setTimeout(() => {
+                marker.style.transform = "translate(-50%, -100%) scale(1)";
+            }, 150);
+        });
+    }
+
+    // File upload preview
+    const imageInput = document.getElementById('imageInput');
+    const filePreview = document.getElementById('filePreview');
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const previewImage = document.getElementById('previewImage');
+
+    if (imageInput) {
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    fileUploadArea.querySelector('.file-upload-content').style.display = 'none';
+                    filePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Drag and drop
+        fileUploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+
+        fileUploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+        });
+
+        fileUploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                imageInput.files = e.dataTransfer.files;
+                imageInput.dispatchEvent(new Event('change'));
+            }
+        });
+    }
+
+    function removeFile() {
+        imageInput.value = '';
+        fileUploadArea.querySelector('.file-upload-content').style.display = 'flex';
+        filePreview.style.display = 'none';
+        previewImage.src = '';
+    }
+</script>
+
+<style>
+    .form-group {
+        margin-bottom: 0;
+    }
+    
+    .file-upload-area {
+        border: 2px dashed var(--border-default);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        text-align: center;
+        transition: all var(--transition-base);
+        background: var(--bg-secondary);
+    }
+    
+    .file-upload-area:hover,
+    .file-upload-area.dragover {
+        border-color: var(--accent-primary);
+        background: rgba(0, 102, 204, 0.05);
+    }
+    
+    .file-upload-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+    
+    .upload-icon {
+        width: 48px;
+        height: 48px;
+        color: var(--text-tertiary);
+    }
+    
+    .file-upload-text {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+    
+    .file-upload-hint {
+        font-size: 13px;
+        color: var(--text-tertiary);
+    }
+    
+    .file-preview {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .file-preview img {
+        max-width: 200px;
+        max-height: 150px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+    }
+    
+    .remove-file {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--error);
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform var(--transition-fast);
+    }
+    
+    .remove-file:hover {
+        transform: scale(1.1);
+    }
+    
+    .map-container {
+        position: relative;
+        width: 100%;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--border-default);
+    }
+    
+    .campus-map {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: contain;
+        background: var(--bg-secondary);
+        cursor: crosshair;
+    }
+    
+    .map-marker {
+        position: absolute;
+        width: 32px;
+        height: 42px;
+        color: var(--error);
+        transform: translate(-50%, -100%);
+        transition: all var(--transition-base);
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+    
+    .inline-icon {
+        width: 16px;
+        height: 16px;
+        vertical-align: middle;
+        margin-right: 4px;
+        color: var(--text-tertiary);
+    }
+    
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+    
+    .btn-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    @media (max-width: 640px) {
+        .form-row {
+            flex-direction: column;
+        }
+        
+        .form-row > div {
+            flex: 1 1 100% !important;
+        }
+        
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+        
+        .form-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}

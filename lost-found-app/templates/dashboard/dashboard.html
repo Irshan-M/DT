@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}My Items | REFOUND{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Workspace</span>
+        <h2>My Items</h2>
+        <p class="page-subtitle">Manage your reports, run matching, and track recovery status.</p>
+    </div>
+    <a href="{{ url_for('post_item') }}" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Post New Item
+    </a>
+</div>
+
+{% if items|length == 0 %}
+<div class="card empty-state" style="padding: 64px 32px;">
+    <div class="empty-state-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 80px; height: 80px; color: var(--text-tertiary); opacity: 0.5;">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+    </div>
+    <h3>No reports yet</h3>
+    <p class="muted" style="margin-bottom: 24px;">Post your first lost or found item to start the recovery process. Our AI will help match it with similar reports.</p>
+    <a href="{{ url_for('post_item') }}" class="btn btn-primary btn-lg">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Post Your First Item
+    </a>
+</div>
+{% else %}
+<div class="item-grid stagger">
+    {% for item in items %}
+    <article class="item-card">
+        {% if item.image %}
+        <div class="item-image-wrapper">
+            <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.title }}" class="item-image">
+        </div>
+        {% else %}
+        <div class="item-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 48px; height: 48px; opacity: 0.3;">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>No Image</span>
+        </div>
+        {% endif %}
+
+        <div class="item-content">
+            <div class="item-header">
+                <div>
+                    <div class="item-title">{{ item.title }}</div>
+                    <div class="item-meta">{{ item.created_at }}</div>
+                </div>
+                <span class="status-pill status-{{ item.status|lower }}">{{ item.status }}</span>
+            </div>
+
+            <p class="item-description">{{ item.description[:120] }}{% if item.description|length > 120 %}...{% endif %}</p>
+            
+            <div class="item-badges">
+                <span class="category-badge">{{ item.category if item.category else "Uncategorized" }}</span>
+            </div>
+
+            <div class="item-actions">
+                {% if item.status == "Lost" %}
+                <a href="{{ url_for('smart_search', item_id=item.id) }}" class="btn btn-sm btn-primary">
+                    <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    Find Matches
+                </a>
+                {% endif %}
+
+                {% if item.status == "Found" or item.status == "Claimed" %}
+                <a href="{{ url_for('quiz', item_id=item.id) }}" class="btn btn-sm btn-primary">
+                    <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    Verify Claims
+                </a>
+                {% endif %}
+
+                <a href="{{ url_for('edit_item', item_id=item.id) }}" class="btn btn-sm btn-secondary">
+                    <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    Edit
+                </a>
+
+                <form method="POST" action="{{ url_for('delete_item', item_id=item.id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this item?');">
+                    <button type="submit" class="btn btn-sm btn-ghost" style="color: var(--error);">
+                        <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Delete
+                    </button>
+                </form>
+            </div>
+
+            <div class="status-update-form">
+                <form method="POST" action="{{ url_for('update_status', item_id=item.id) }}" class="status-form">
+                    <select class="input input-sm" name="status">
+                        <option value="Lost" {% if item.status=="Lost" %}selected{% endif %}>Lost</option>
+                        <option value="Found" {% if item.status=="Found" %}selected{% endif %}>Found</option>
+                        <option value="Claimed" {% if item.status=="Claimed" %}selected{% endif %}>Claimed</option>
+                        <option value="Returned" {% if item.status=="Returned" %}selected{% endif %}>Returned</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-secondary">Update</button>
+                </form>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+    .btn-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .btn-icon-sm {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .item-image-wrapper {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .item-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        transition: transform var(--transition-base);
+    }
+    
+    .item-card:hover .item-image {
+        transform: scale(1.05);
+    }
+    
+    .item-thumb {
+        width: 100%;
+        height: 180px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--bg-secondary);
+        color: var(--text-tertiary);
+        font-size: 13px;
+    }
+    
+    .item-meta {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-top: 4px;
+    }
+    
+    .item-description {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        margin: 8px 0;
+        flex: 1;
+    }
+    
+    .item-badges {
+        margin-bottom: 12px;
+    }
+    
+    .category-badge {
+        display: inline-flex;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        border-radius: var(--radius-full);
+    }
+    
+    .status-update-form {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+    }
+    
+    .status-form {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .status-form .input {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .input-sm {
+        padding: 8px 12px !important;
+        font-size: 13px;
+    }
+    
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-radius: var(--radius-full);
+    }
+    
+    .status-lost {
+        background: rgba(255, 59, 48, 0.1);
+        color: var(--error);
+    }
+    
+    .status-found {
+        background: rgba(0, 102, 204, 0.1);
+        color: var(--accent-primary);
+    }
+    
+    .status-claimed {
+        background: rgba(255, 149, 0, 0.1);
+        color: var(--warning);
+    }
+    
+    .status-returned {
+        background: rgba(52, 199, 89, 0.1);
+        color: var(--success);
+    }
+    
+    @media (max-width: 640px) {
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .page-header .btn {
+            width: 100%;
+        }
+        
+        .item-actions {
+            flex-wrap: wrap;
+        }
+        
+        .item-actions .btn {
+            flex: 1;
+            min-width: calc(50% - 4px);
+        }
+    }
+</style>
+{% endblock %}

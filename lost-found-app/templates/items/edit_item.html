@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Edit item | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Update report</p>
+        <h2>Edit item</h2>
+        <p class="page-subtitle">Keep item details accurate so matching stays useful.</p>
+    </div>
+</div>
+
+<div class="card" style="max-width:720px; margin:auto;">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" value="{{ item[2] }}" required>
+        <br><br>
+
+        <textarea name="description" rows="4" required>{{ item[3] }}</textarea>
+        <br><br>
+
+        <div class="form-row">
+            <select name="category" required style="flex: 1 1 220px;">
+                <option value="Electronics" {{ 'selected' if item[8]=='Electronics' else '' }}>Electronics</option>
+                <option value="Stationary" {{ 'selected' if item[8]=='Stationary' else '' }}>Stationary</option>
+                <option value="Wallet" {{ 'selected' if item[8]=='Wallet' else '' }}>Wallet</option>
+                <option value="Clothing" {{ 'selected' if item[8]=='Clothing' else '' }}>Clothing</option>
+                <option value="Accessories" {{ 'selected' if item[8]=='Accessories' else '' }}>Accessories</option>
+                <option value="Others" {{ 'selected' if item[8]=='Others' else '' }}>Others</option>
+            </select>
+
+            <select name="status" style="flex: 1 1 220px;">
+                <option value="Lost" {{ 'selected' if item[4]=='Lost' else '' }}>Lost</option>
+                <option value="Found" {{ 'selected' if item[4]=='Found' else '' }}>Found</option>
+                <option value="Claimed" {{ 'selected' if item[4]=='Claimed' else '' }}>Claimed</option>
+                <option value="Returned" {{ 'selected' if item[4]=='Returned' else '' }}>Returned</option>
+            </select>
+        </div>
+
+        <br>
+
+        {% if item[6] %}
+        <p class="muted">Current image</p>
+        <img src="{{ url_for('static', filename='uploads/' + item[6]) }}" alt="{{ item[2] }}" style="width:180px; height:140px; object-fit:cover; border-radius:8px; border:1px solid var(--line);">
+        <br><br>
+        {% endif %}
+
+        <input type="file" name="image">
+        <br><br>
+
+        <button type="submit">Update item</button>
+    </form>
+</div>
+{% endblock %}

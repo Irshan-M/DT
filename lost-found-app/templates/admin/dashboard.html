@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Admin | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Administration</p>
+        <h2>Admin dashboard</h2>
+        <p class="page-subtitle">Review users and item reports across Refound.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ user_count }}</div>
+        <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ item_count }}</div>
+        <div class="stat-label">Total Items</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ message_count }}</div>
+        <div class="stat-label">Total Messages</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Recent Items</h3>
+    <br>
+    {% for item in recent_items %}
+    <div class="item-row">
+        <div><strong>{{ item.title }}</strong> <span class="muted">- {{ item.user_name }} ({{ item.status }})</span></div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Match results | Refound{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Smart matching</p>
+        <h2>Match results</h2>
+        <p class="page-subtitle">Review similar reports and contact the owner or finder when the match looks right.</p>
+    </div>
+</div>
+
+{% if matches and matches|length > 0 %}
+<div class="item-grid">
+    {% for m in matches %}
+    {% set item = m[0] %}
+    {% set score = m[1] %}
+    {% set explanation = m[2] %}
+    {% set username = m[3] if m|length > 3 else "Unknown" %}
+
+    {% if score >= 80 %}
+    {% set cls = "high" %}
+    {% set label = "High match" %}
+    {% elif score >= 60 %}
+    {% set cls = "medium" %}
+    {% set label = "Medium match" %}
+    {% else %}
+    {% set cls = "low" %}
+    {% set label = "Low match" %}
+    {% endif %}
+
+    <article class="card item-card">
+        {% if item[6] %}
+        <img src="{{ url_for('static', filename='uploads/' + item[6]) }}" alt="{{ item[2] }}">
+        {% else %}
+        <div class="item-thumb">No image</div>
+        {% endif %}
+
+        <div>
+            <div class="item-header">
+                <div>
+                    <div class="item-title">{{ item[2] }}</div>
+                    <p class="muted">{{ item[3] }}</p>
+                </div>
+                <span class="category">{{ item[8] if item|length > 8 else "Unsorted" }}</span>
+            </div>
+
+            <p><strong>Status:</strong> {{ item[4] }}</p>
+            <p class="muted">Posted {{ item[5] }}</p>
+            <p class="match {{ cls }}" style="margin-top:12px;">{{ label }} - {{ score }}%</p>
+            <p class="explanation">{{ explanation }}</p>
+
+            {% if session.get("username") and session["username"] != username %}
+            <div class="item-actions">
+                <a href="/chat/{{ username }}/{{ item[0] }}" class="button-link">Chat with owner</a>
+            </div>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <h3>No similar items found</h3>
+    <p class="muted">Try adding more detail to the report and run matching again.</p>
+</div>
+{% endif %}
+{% endblock %}

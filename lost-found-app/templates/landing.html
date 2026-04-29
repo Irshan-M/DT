@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Refound</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+</head>
+
+<body>
+    <section class="hero-shell landing-hero">
+        <div class="hero-copy">
+            <div class="brand-mark">Refound</div>
+            <p class="eyebrow" style="margin-top: 34px;">Campus lost and found</p>
+            <h1>Recover lost items with less friction.</h1>
+            <p>
+                Refound helps students report, search, verify, and return lost items through a clean workflow backed by smart matching.
+            </p>
+            <div class="hero-actions">
+                <a href="/login" class="btn">Sign in</a>
+                <a href="/register" class="btn secondary">Create account</a>
+            </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Refound workflow summary">
+            <div class="hero-metric-grid">
+                <div class="metric">
+                    <strong>01</strong>
+                    <span>Post a lost or found item</span>
+                </div>
+                <div class="metric">
+                    <strong>02</strong>
+                    <span>Compare possible matches</span>
+                </div>
+            </div>
+
+            <div class="workflow-card">
+                <div class="workflow-step">
+                    <div class="step-dot">A</div>
+                    <div>
+                        <h3>Report details</h3>
+                        <p>Add title, category, image, location, and identifying notes.</p>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-dot">B</div>
+                    <div>
+                        <h3>Verify ownership</h3>
+                        <p>Use generated questions to protect items before handoff.</p>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-dot">C</div>
+                    <div>
+                        <h3>Coordinate return</h3>
+                        <p>Message the finder or owner from one organized inbox.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="feature-strip">
+        <div class="feature-card">Smart image and text matching</div>
+        <div class="feature-card">Location-aware item reports</div>
+        <div class="feature-card">Ownership quiz verification</div>
+    </section>
+</body>
+
+</html>

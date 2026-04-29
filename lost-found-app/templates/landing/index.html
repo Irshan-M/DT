@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+
+{% block title %}REFOUND - Smart Campus Lost & Found{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Campus Lost & Found System
+        </div>
+        
+        <h1 class="hero-title">
+            Find what belongs<br>
+            <span class="gradient-text">where it matters.</span>
+        </h1>
+        
+        <p class="hero-description">
+            REFOUND brings smart matching, verification, and messaging into one seamless recovery workflow. 
+            Report lost items, get AI-powered matches, and connect with finders — all in one place.
+        </p>
+        
+        <div class="hero-cta">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/>
+                    <line x1="20" y1="8" x2="20" y2="14"/>
+                    <line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+                Get Started
+            </a>
+            <a href="{{ url_for('explore') }}" class="btn btn-secondary btn-lg">
+                Browse Items
+            </a>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <strong>2,500+</strong>
+                <span>Items Recovered</span>
+            </div>
+            <div class="stat-item">
+                <strong>94%</strong>
+                <span>Match Rate</span>
+            </div>
+            <div class="stat-item">
+                <strong>500+</strong>
+                <span>Active Users</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hero-visual">
+        <div class="hero-card">
+            <div class="hero-card-header">
+                <div class="hero-card-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span>Recent Activity</span>
+            </div>
+            <div class="hero-card-content">
+                <div class="activity-item">
+                    <div class="activity-icon found">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="activity-text">
+                        <strong>Black AirPods Pro</strong>
+                        <span>Found near Library</span>
+                    </div>
+                    <span class="activity-time">2m ago</span>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon lost">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <div class="activity-text">
+                        <strong>Student ID Card</strong>
+                        <span>Lost in Cafeteria</span>
+                    </div>
+                    <span class="activity-time">15m ago</span>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon returned">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="activity-text">
+                        <strong>Water Bottle</strong>
+                        <span>Returned to owner</span>
+                    </div>
+                    <span class="activity-time">1h ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="section-header">
+        <span class="eyebrow">How It Works</span>
+        <h2>Simple steps to recover your items</h2>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+            </div>
+            <h3>1. Report</h3>
+            <p>Submit details of your lost or found item with photos, description, and location on campus.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </div>
+            <h3>2. Match</h3>
+            <p>Our AI-powered system automatically finds potential matches between lost and found reports.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+            </div>
+            <h3>3. Connect</h3>
+            <p>Chat securely with finders or claimers, verify ownership through quizzes, and arrange pickup.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-card">
+        <div class="cta-content">
+            <h2>Ready to find what you lost?</h2>
+            <p>Join hundreds of students who have already recovered their belongings with REFOUND.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                Create Account
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </div>
+        <div class="cta-decoration">
+            <div class="decoration-circle circle-1"></div>
+            <div class="decoration-circle circle-2"></div>
+            <div class="decoration-circle circle-3"></div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+        padding: 40px 0;
+    }
+    
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-full);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+    }
+    
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .hero-title {
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 24px;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-tertiary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .hero-description {
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--text-secondary);
+        margin-bottom: 32px;
+        max-width: 520px;
+    }
+    
+    .hero-cta {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+    }
+    
+    .btn-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .hero-stats {
+        display: flex;
+        gap: 32px;
+    }
+    
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .stat-item strong {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    
+    .stat-item span {
+        font-size: 13px;
+        color: var(--text-tertiary);
+    }
+    
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+    }
+    
+    .hero-card {
+        background: var(--surface);
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-xl);
+        overflow: hidden;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .hero-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+    }
+    
+    .hero-card-dots {
+        display: flex;
+        gap: 6px;
+    }
+    
+    .hero-card-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bg-tertiary);
+    }
+    
+    .hero-card-dots span:first-child { background: var(--error); }
+    .hero-card-dots span:nth-child(2) { background: var(--warning); }
+    .hero-card-dots span:last-child { background: var(--success); }
+    
+    .hero-card-content {
+        padding: 16px;
+    }
+    
+    .activity-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        border-radius: var(--radius-lg);
+        background: var(--bg-secondary);
+        margin-bottom: 8px;
+    }
+    
+    .activity-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .activity-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .activity-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .activity-icon.found {
+        background: rgba(0, 102, 204, 0.1);
+        color: var(--accent-primary);
+    }
+    
+    .activity-icon.lost {
+        background: rgba(255, 59, 48, 0.1);
+        color: var(--error);
+    }
+    
+    .activity-icon.returned {
+        background: rgba(52, 199, 89, 0.1);
+        color: var(--success);
+    }
+    
+    .activity-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .activity-text strong {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    
+    .activity-text span {
+        font-size: 12px;
+        color: var(--text-tertiary);
+    }
+    
+    .activity-time {
+        font-size: 11px;
+        color: var(--text-tertiary);
+    }
+    
+    /* Features Section */
+    .features-section {
+        padding: 80px 0;
+    }
+    
+    .section-header {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+    
+    .section-header .eyebrow {
+        margin-bottom: 12px;
+    }
+    
+    .section-header h2 {
+        font-size: 36px;
+        font-weight: 700;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+    
+    .feature-card {
+        background: var(--surface);
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        padding: 32px;
+        text-align: center;
+        transition: all var(--transition-base);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .feature-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(88, 86, 214, 0.1));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+    }
+    
+    .feature-icon svg {
+        width: 28px;
+        height: 28px;
+        color: var(--accent-primary);
+    }
+    
+    .feature-card h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+    
+    .feature-card p {
+        font-size: 15px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        padding: 40px 0 80px;
+    }
+    
+    .cta-card {
+        background: linear-gradient(135deg, var(--text-primary) 0%, #2d3138 100%);
+        border-radius: var(--radius-xl);
+        padding: 64px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-content h2 {
+        font-size: 36px;
+        color: white;
+        margin-bottom: 16px;
+    }
+    
+    .cta-content p {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 32px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .cta-content .btn {
+        background: white;
+        color: var(--text-primary);
+    }
+    
+    .cta-content .btn:hover {
+        background: var(--bg-secondary);
+    }
+    
+    .cta-decoration {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+    }
+    
+    .decoration-circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+    }
+    
+    .circle-1 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-primary);
+        top: -100px;
+        right: -100px;
+    }
+    
+    .circle-2 {
+        width: 200px;
+        height: 200px;
+        background: var(--accent-tertiary);
+        bottom: -50px;
+        left: -50px;
+    }
+    
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        background: var(--accent-secondary);
+        top: 50%;
+        left: 30%;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .hero-section {
+            grid-template-columns: 1fr;
+            gap: 48px;
+            text-align: center;
+        }
+        
+        .hero-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-cta {
+            justify-content: center;
+        }
+        
+        .hero-stats {
+            justify-content: center;
+        }
+        
+        .features-grid {
+            grid-template-columns: 1fr;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .hero-section {
+            min-height: auto;
+            padding: 24px 0;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .cta-card {
+            padding: 40px 24px;
+        }
+        
+        .cta-content h2 {
+            font-size: 28px;
+        }
+    }
+</style>
+{% endblock %}
